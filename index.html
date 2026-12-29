@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173f35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shteig">
+<title>Shteig</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="top">
+  <div class="top-in">
+    <div><h1 id="title">Today</h1><div id="subtitle" class="sub"></div></div>
+    <button class="icon-btn" data-act="search" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<div id="player" hidden>
+  <input type="range" id="pl-seek" min="0" max="1" value="0" step="1" aria-label="Seek">
+  <div class="pl-row">
+    <button class="pl-info" data-act="pl-open"><b id="pl-title"></b><span id="pl-time"></span><small>R' Sruly Bornstein</small></button>
+    <button data-act="pl-back" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" stroke="none" fill="currentColor" font-weight="700">15</text></svg></button>
+    <button id="pl-toggle" class="pl-main" data-act="pl-toggle" aria-label="Play/Pause"></button>
+    <button data-act="pl-fwd" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" stroke="none" fill="currentColor" font-weight="700">30</text></svg></button>
+    <button id="pl-speed" class="pl-speed" data-act="pl-speed">1.5×</button>
+    <button data-act="pl-close" aria-label="Close player"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+
+<nav id="tabs">
+  <button data-act="tab" data-v="today"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Today</span></button>
+  <button data-act="tab" data-v="daf"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5A2.5 2.5 0 0 1 4 21.5z"/></svg><span>Daf</span></button>
+  <button data-act="tab" data-v="learn"><svg viewBox="0 0 24 24"><path d="M6 3h11a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zm2 5h8M8 12h8M8 16h5"/></svg><span>Learning</span></button>
+  <button data-act="tab" data-v="zmanim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Zmanim</span></button>
+  <button data-act="tab" data-v="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button>
+</nav>
+
+<div id="sheet" hidden>
+  <div class="sheet-bg" data-act="sheet-close"></div>
+  <div class="sheet-card">
+    <div class="sheet-top"><span class="sheet-handle"></span><button class="sheet-x" data-act="sheet-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<div id="viewer" hidden>
+  <div class="vbar"><button data-act="v-close" class="v-done">Done</button><span id="v-title"></span><a id="v-ext" target="_blank" rel="noopener">Open ↗</a></div>
+  <iframe id="v-frame" title="Viewer" allow="autoplay; fullscreen"></iframe>
+  <div id="v-pager" hidden></div>
+  <div id="v-text" hidden></div>
+</div>
+
+<div id="toast" hidden></div>
+<div id="celebrate" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
